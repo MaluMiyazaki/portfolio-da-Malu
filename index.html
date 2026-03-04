@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malu Miyazaki | Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        purple: {
+                            950: '#0f0720',
+                            900: '#1a0b3b',
+                            600: '#7c3aed',
+                            400: '#a78bfa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@300;500&display=swap');
+        
+        body {
+            background-color: #0f0720;
+            color: #e2e8f0;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: none; /* Esconde o cursor padrão para o customizado brilhar */
+        }
+        .mono { font-family: 'Fira Code', monospace; }
+        
+        /* Cursor Customizado */
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #a78bfa;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, background-color 0.3s, border-color 0.3s;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #a78bfa;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-active #custom-cursor {
+            transform: translate(-50%, -50%) scale(2.5);
+            background-color: rgba(167, 139, 250, 0.1);
+            border-color: #fff;
+        }
+
+        .glass {
+            background: rgba(26, 11, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #0f0720; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 10px; }
+        
+        @media (max-width: 1024px) {
+            #custom-cursor, #cursor-dot { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body class="custom-scroll">
+
+    <div id="custom-cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <nav class="fixed w-full z-50 glass border-b border-purple-600/20">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tighter">
+                <span class="text-purple-400">&lt;</span> MALU.M <span class="text-purple-400">/&gt;</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+                <a href="#sobre" class="nav-link hover:text-purple-400 transition">Sobre</a>
+                <a href="#habilidades" class="nav-link hover:text-purple-400 transition">Skills</a>
+                <a href="#projetos" class="nav-link hover:text-purple-400 transition">Projetos</a>
+                <a href="https://www.linkedin.com/in/maria-luiza-miyazaki-7054b82b6/" target="_blank" class="nav-link text-purple-400">LinkedIn</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center pt-20 px-6 overflow-hidden">
+        <div class="hero-glow"></div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <h2 class="mono text-purple-400 mb-4 font-medium tracking-tighter uppercase">Engenheira de Software em Formação</h2>
+                <h1 class="text-6xl md:text-7xl font-bold leading-none mb-6">
+                    Malu <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Miyazaki</span>
+                </h1>
+                <p class="text-lg text-slate-400 mb-8 max-w-lg leading-relaxed">
+                    Unindo a base técnica da Engenharia da Computação com a paixão pelo desenvolvimento de soluções digitais inovadoras.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#sobre" class="nav-link bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg font-bold transition">Minha História</a>
+                    <a href="https://github.com/MaluMiyazaki" target="_blank" class="nav-link glass px-8 py-3 rounded-lg font-bold hover:bg-purple-600/10 transition">GitHub</a>
+                </div>
+            </div>
+            <div class="relative justify-self-center md:justify-self-end" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-tr from-purple-600 to-pink-500 rounded-3xl rotate-6 absolute inset-0 opacity-20 blur-2xl"></div>
+                <div class="w-64 h-64 md:w-80 md:h-80 glass rounded-3xl border-2 border-purple-400/30 flex items-center justify-center overflow-hidden">
+                    <i class="fas fa-terminal text-8xl text-purple-400/50"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-24 px-6 bg-purple-900/10">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-4 mb-12" data-aos="fade-up">
+                <div class="h-[1px] w-12 bg-purple-400"></div>
+                <h3 class="mono text-purple-400 uppercase tracking-widest">Resumo Profissional</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-xl leading-relaxed mb-6">
+                        Transição da Computação para o <span class="text-purple-400 font-bold">Software</span>.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        Cresci em um ambiente familiar ligado à tecnologia, o que despertou meu interesse por inovação e resolução de problemas desde cedo.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed">
+                        Após um ano em Engenharia da Computação, migrei para Engenharia de Software por maior identificação com o desenvolvimento de soluções digitais.
+                    </p>
+                </div>
+                <div class="glass p-8 rounded-2xl border-l-4 border-purple-400" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-shield-halved text-purple-400"></i>
+                        <h4 class="font-bold text-lg">Valores do Escotismo</h4>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed italic mb-4">
+                        "Fui escoteira desde os 10 anos. Essa experiência moldou meu caráter profissional com responsabilidade, liderança, disciplina e um senso inabalável de compromisso com a equipe."
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 bg-purple-600/30 rounded border border-purple-400/20 uppercase tracking-tighter">Colaboração</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-600/30 rounded border border-purple-400/20 uppercase tracking-tighter">Proatividade</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-16" data-aos="fade-up">Stack Tecnológica</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass p-6 rounded-xl group nav-link transition-all" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fab fa-java text-4xl mb-4 group-hover:text-purple-400 transition"></i>
+                    <p class="font-bold">Java / Spring</p>
+                </div>
+                <div class="glass p-6 rounded-xl group nav-link transition-all" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-database text-4xl mb-4 group-hover:text-purple-400 transition"></i>
+                    <p class="font-bold">SQL / Hibernate</p>
+                </div>
+                <div class="glass p-6 rounded-xl group nav-link transition-all" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fab fa-js-square text-4xl mb-4 group-hover:text-purple-400 transition"></i>
+                    <p class="font-bold">JavaScript / Web</p>
+                </div>
+                <div class="glass p-6 rounded-xl group nav-link transition-all" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-brain text-4xl mb-4 group-hover:text-purple-400 transition"></i>
+                    <p class="font-bold">Lógica & Algoritmos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12" data-aos="fade-up">
+                <div class="h-[1px] w-12 bg-purple-400"></div>
+                <h3 class="mono text-purple-400 uppercase tracking-widest">Portfólio / GitHub</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-2xl group nav-link transition-all hover:-translate-y-2 border-b-2 border-transparent hover:border-purple-400" data-aos="fade-up">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-layer-group text-4xl text-purple-400"></i>
+                        <a href="https://github.com/MaluMiyazaki/api-projeto-final" target="_blank" class="text-2xl hover:text-white transition"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 group-hover:text-purple-400 transition">API Projeto Final</h4>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        API RESTful robusta desenvolvida com Spring Boot. Aplicação prática de conceitos de Engenharia de Software, persistência de dados e segurança.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mono text-[10px] text-purple-300">
+                        <span>#Java</span>
+                        <span>#SpringBoot</span>
+                        <span>#CleanCode</span>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl group nav-link transition-all hover:-translate-y-2 border-b-2 border-transparent hover:border-purple-400" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-laptop-code text-4xl text-purple-400"></i>
+                        <a href="https://github.com/MaluMiyazaki" target="_blank" class="text-2xl hover:text-white transition"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 group-hover:text-purple-400 transition">Front-end Studies</h4>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Repositórios focados na criação de interfaces modernas e responsivas, integrando lógica de programação com experiência do usuário.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mono text-[10px] text-purple-300">
+                        <span>#JavaScript</span>
+                        <span>#HTML5_CSS3</span>
+                        <span>#WebDev</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <a href="https://github.com/MaluMiyazaki" target="_blank" class="inline-block border border-purple-400/30 px-10 py-4 rounded-full hover:bg-purple-600/20 transition-all nav-link font-bold">
+                    <i class="fab fa-github mr-2"></i> Ver mais repositórios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 border-t border-purple-600/20 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">Vamos agregar valor ao seu projeto?</h2>
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="https://github.com/MaluMiyazaki" target="_blank" class="nav-link text-3xl hover:text-purple-400 transition"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/maria-luiza-miyazaki-7054b82b6/" target="_blank" class="nav-link text-3xl hover:text-purple-400 transition"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:contato.malumiyazaki@exemplo.com" class="nav-link text-3xl hover:text-purple-400 transition"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="text-slate-500 mono text-xs tracking-widest uppercase">Malu Miyazaki &copy; 2026 | Engenharia de Software</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Lógica do Cursor Magnético
+        const cursor = document.getElementById('custom-cursor');
+        const dot = document.getElementById('cursor-dot');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+        });
+
+        // Efeito de Hover em elementos clicáveis
+        const interactiveElements = document.querySelectorAll('.nav-link, a, button, .glass');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
+        });
+    </script>
+</body>
+</html>
